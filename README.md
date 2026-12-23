@@ -8,7 +8,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-0F4C5C)](https://agentskills.io)
-[![Agent Plugins](https://img.shields.io/badge/Agent%20Plugins-1.0-0F4C5C)](https://agent-plugins.org)
+[![Agent Plugins](https://img.shields.io/badge/Agent%20Plugins-1.x-0F4C5C)](https://agent-plugins.org)
 
 </div>
 
@@ -22,7 +22,7 @@ there (see [How it works](#how-it-works)).
 The catalog uses open formats, so it works with any agent that reads them:
 
 - Skills follow the [Agent Skills](https://agentskills.io) standard (`skills/<name>/SKILL.md`).
-- Each tool repository is a plugin in the [Agent Plugins 1.0](https://agent-plugins.org) layout
+- Each tool repository is a plugin in the [Agent Plugins 1.x](https://agent-plugins.org) layout
   (`plugin.json` and `skills/`).
 - The catalog is a `marketplace.json`, the plugin marketplace format that Codex, GitHub Copilot
   CLI and Claude Code read.
@@ -87,7 +87,7 @@ for example `.agents/skills/` in your project.
 
 ```text
 cbs-consulting/agentic-marketplace                 cbs-consulting/<tool>
-├── .agents/plugins/marketplace.json  ───►  ├── plugin.json        (Agent Plugins 1.0)
+├── .agents/plugins/marketplace.json  ───►  ├── plugin.json        (Agent Plugins 1.x)
 └── .claude-plugin/marketplace.json   ───►  └── skills/<name>/SKILL.md
 ```
 

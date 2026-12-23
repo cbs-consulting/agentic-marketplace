@@ -16,6 +16,7 @@ export const DESCRIPTION = "Agent skills and plugins from cbs Corporate Business
 const CATEGORIES = ["Development", "Productivity", "Security", "Data", "Design", "Documentation"];
 const INSTALLATION = ["AVAILABLE", "INSTALLED_BY_DEFAULT", "NOT_AVAILABLE"];
 const AUTHENTICATION = ["ON_INSTALL", "ON_USE"];
+const PLUGIN_URL = /^https:\/\/github\.com\/cbs-consulting\/[\w-][\w.-]*\.git$/;
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /** Reads a JSON file and names the file when it is not valid JSON. */
@@ -52,13 +53,22 @@ export function validateCatalog(catalog) {
   return errors;
 }
 
-/** A plugin lives at the root of a public Git repository, optionally at a branch or tag. */
+/** A plugin lives at the root of a public cbs-consulting repository, optionally at a branch or tag. */
 function validateSource(source) {
-  if (source?.source !== "url") return ['"source" must be {"source": "url", "url": "https://<host>/<owner>/<repo>.git"}.'];
+  if (source?.source !== "url") return ['"source" must be {"source": "url", "url": "https://github.com/cbs-consulting/<repo>.git"}.'];
   const errors = [];
-  if (!/^https:\/\/[^/\s]+\/[^\s]+\.git$/.test(source.url ?? "")) errors.push('"source.url" must be an https URL that ends in .git.');
+  if (!PLUGIN_URL.test(source.url ?? "")) errors.push('"source.url" must be https://github.com/cbs-consulting/<repo>.git; the catalog lists cbs repositories only.');
   if (source.ref !== undefined && typeof source.ref !== "string") errors.push('"source.ref" must be a branch or tag name.');
   return errors;
+}
+
+/** Returns the plugins with the given names, or all without names, and one message per unknown name. */
+export function selectPlugins(catalog, names) {
+  const known = catalog.plugins.map((plugin) => plugin.name);
+  return {
+    plugins: catalog.plugins.filter((plugin) => names.length === 0 || names.includes(plugin.name)),
+    errors: names.filter((name) => !known.includes(name)).map((name) => `"${name}" is not in the catalog. It lists ${known.join(", ")}.`)
+  };
 }
 
 /** Builds the marketplace that Claude Code and GitHub Copilot CLI read from the catalog. */
@@ -143,11 +153,11 @@ export function validatePluginRepository(root, expectedName) {
   const errors = [];
   const manifest = path.join(root, "plugin.json");
   if (!fs.existsSync(manifest)) {
-    errors.push("plugin.json is missing at the repository root (Agent Plugins 1.0).");
+    errors.push("plugin.json is missing at the repository root (Agent Plugins 1.x).");
   } else {
     const plugin = readJsonQuiet(manifest, errors, "plugin.json");
     if (plugin) {
-      if (!AGENT_PLUGINS_SCHEMA.test(plugin.$schema ?? "")) errors.push('plugin.json: "$schema" must be https://agent-plugins.org/schemas/1.0.0/plugin.schema.json.');
+      if (!AGENT_PLUGINS_SCHEMA.test(plugin.$schema ?? "")) errors.push('plugin.json: "$schema" must be an Agent Plugins 1.x schema, for example https://agent-plugins.org/schemas/1.1.0/plugin.schema.json.');
       if (plugin.name !== expectedName) errors.push(`plugin.json: "name" must be "${expectedName}", as in the catalog.`);
     }
   }

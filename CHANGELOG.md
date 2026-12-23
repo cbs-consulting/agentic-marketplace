@@ -6,6 +6,8 @@ the date.
 
 ## Unreleased
 
+- The catalog's check only accepts repositories of cbs-consulting on GitHub, so every plugin comes
+  from cbs.
 - Pull requests no longer wait for a macOS machine. CI tests macOS after the merge, on main, and a
   release needs that macOS pass.
 - The stack-sentinel plugin installs the skill of its latest release (v0.6.0) instead of the

@@ -4,10 +4,13 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { CATALOG, readJson, validatePluginRepository } from "./lib.js";
+import { CATALOG, readJson, selectPlugins, validatePluginRepository } from "./lib.js";
 
-const only = process.argv.slice(2);
-const plugins = readJson(CATALOG).plugins.filter((plugin) => only.length === 0 || only.includes(plugin.name));
+const { plugins, errors: unknown } = selectPlugins(readJson(CATALOG), process.argv.slice(2));
+if (unknown.length > 0) {
+  for (const error of unknown) console.error(error);
+  process.exit(1);
+}
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "agentic-marketplace-"));
 let failed = false;
 

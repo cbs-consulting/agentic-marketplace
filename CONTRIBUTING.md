@@ -21,12 +21,12 @@ The catalog lists cbs open source tools only. Before you add one, its repository
    standard. The frontmatter has a `name` equal to the folder name (kebab-case, at most 64
    characters) and a `description` of at most 1024 characters that says what the skill does and
    when to use it. Add `license: Apache-2.0`.
-2. **A `plugin.json`** at the repository root, in the [Agent Plugins 1.0](https://agent-plugins.org)
-   format. Codex and GitHub Copilot read it:
+2. **A `plugin.json`** at the repository root, in the [Agent Plugins 1.x](https://agent-plugins.org)
+   format. Codex and GitHub Copilot read it. Any 1.x schema version works:
 
    ```json
    {
-     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+     "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
      "name": "cds-guard",
      "version": "0.1.1",
      "description": "Sets up @cbs-consulting/cds-guard in CAP and UI5 projects and keeps coding agents from changing protected CDS entities, annotations, code blocks and files by accident.",
