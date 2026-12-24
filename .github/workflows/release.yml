@@ -1,7 +1,7 @@
 name: Release
 # Creates a GitHub release and tag with the version's CHANGELOG.md entry, so users can pin the
 # catalog (for example `codex plugin marketplace add cbs-consulting/agentic-marketplace --ref v<version>`).
-# Started by hand from the Actions tab; nothing runs until a maintainer approves the "release"
+# Started by hand from the Actions tab; nothing runs until a maintainer approves the "github"
 # environment. Nothing is published to npm: the catalog is read from Git.
 # Only a commit whose CI run passed on macOS (the "Tested on macOS" check) can be released: pull
 # requests and the merge queue skip macOS, so a push to main or a CI run started by hand tests it.
@@ -65,7 +65,7 @@ jobs:
     needs: check
     if: ${{ !inputs.dry_run }}
     runs-on: ubuntu-latest
-    environment: release
+    environment: github
     permissions:
       contents: write
     steps:
