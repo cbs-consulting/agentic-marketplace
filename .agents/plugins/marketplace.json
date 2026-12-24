@@ -84,6 +84,19 @@
       "category": "Development"
     },
     {
+      "name": "typed-cql",
+      "description": "Sets up @cbs-consulting/typed-cql in TypeScript SAP CAP projects and writes typed CAP queries with it instead of plain cds.ql.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/cbs-consulting/typed-cql.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
       "name": "virtual-key-mapper",
       "description": "Sets up vkm (Virtual Key Mapper): signs in to your company LLM gateway, connects Claude Code, Codex, OpenCode and other tools with short-lived keys, and assigns the labels that attribute each request to a repository.",
       "source": {

@@ -24,6 +24,7 @@ body:
         - eslint-plugin-cds
         - generator-btp
         - stack-sentinel
+        - typed-cql
         - virtual-key-mapper
         - The whole catalog
     validations:
