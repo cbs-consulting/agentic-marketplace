@@ -20,7 +20,7 @@ jobs:
   # missing macOS machine never blocks a merge. Pushes to main and runs started by hand test macOS
   # too. The Release workflow requires the macOS pass ("Tested on macOS") on its commit.
   test:
-    name: Test features (${{ matrix.os }}, node ${{ matrix.node }})
+    name: Test (${{ matrix.os }}, node ${{ matrix.node }})
     strategy:
       fail-fast: false
       matrix:
@@ -38,7 +38,7 @@ jobs:
       - run: npm test
 
   test-macos:
-    name: Test features (macos-latest, node 22)
+    name: Test (macos-latest, node 22)
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
     runs-on: macos-latest
     steps:
@@ -64,7 +64,7 @@ jobs:
   # protection rules. It fails when any job above fails or is cancelled. The macOS jobs may be
   # skipped only in the runs that leave them out on purpose.
   test-features:
-    name: Test features
+    name: Test
     if: ${{ always() }}
     needs: [test, test-macos, sources]
     runs-on: ubuntu-latest
