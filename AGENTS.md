@@ -46,6 +46,8 @@ semicolons.
 - **Every pull request adds a line under `## Unreleased` in `CHANGELOG.md`**, written for users,
   or gets the label `no changelog`.
 - **CI runs on Windows, macOS and Linux.** Use `path`, don't assume a POSIX shell in tests.
+  Pull requests and the merge queue test Linux and Windows only; macOS runs on pushes to main and
+  on runs started by hand, and the Release workflow requires its "Tested on macOS" check.
 - **GitHub Actions are pinned by commit SHA.** Don't add a dependency without asking; there are
   none.
 

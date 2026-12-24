@@ -87,7 +87,9 @@ keep the skill about when and how to use the tool.
    users. A pull request that changes nothing a user notices, such as a CI or typo fix, gets the
    label "no changelog" instead.
 7. Open a pull request against `main` and fill in the template. It needs the checks
-   **Test features** and **Changelog entry**.
+   **Test features** and **Changelog entry**. Pull requests and the merge queue test Linux and
+   Windows. macOS is tested after the merge, on main, because GitHub often has no free macOS
+   machine; a release needs the check **Tested on macOS** on its commit.
 
 Install the plugin in at least one agent from your branch before you open the pull request, for
 example `codex plugin marketplace add <your-fork> --ref <branch>`.

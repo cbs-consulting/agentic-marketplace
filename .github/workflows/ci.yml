@@ -15,12 +15,16 @@ permissions:
   contents: read
 
 jobs:
+  # GitHub often has no free macOS runner: a macOS job then waits and is cancelled without running a
+  # step. So pull requests, the merge queue and the weekly run test Linux and Windows only, and a
+  # missing macOS machine never blocks a merge. Pushes to main and runs started by hand test macOS
+  # too. The Release workflow requires the macOS pass ("Tested on macOS") on its commit.
   test:
     name: Test features (${{ matrix.os }}, node ${{ matrix.node }})
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         node: ["22"]
         include:
           - os: ubuntu-latest
@@ -31,6 +35,17 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: ${{ matrix.node }}
+      - run: npm test
+
+  test-macos:
+    name: Test features (macos-latest, node 22)
+    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "22"
       - run: npm test
 
   sources:
@@ -46,21 +61,45 @@ jobs:
       - run: npm run check:sources
 
   # One check to require in branch protection, so the matrix can change without updating the
-  # protection rules. It fails when any job above fails or is cancelled.
+  # protection rules. It fails when any job above fails or is cancelled. The macOS jobs may be
+  # skipped only in the runs that leave them out on purpose.
   test-features:
     name: Test features
     if: ${{ always() }}
-    needs: [test, sources]
+    needs: [test, test-macos, sources]
     runs-on: ubuntu-latest
     steps:
       - name: Check the results of all jobs
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          RESULTS: ${{ needs.test.result }} ${{ needs.sources.result }}
+          MACOS: ${{ needs.test-macos.result }}
+          MACOS_EXPECTED: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
         run: |
-          echo "Results: $RESULTS"
+          echo "Results: $RESULTS, macOS: $MACOS (expected: $MACOS_EXPECTED)"
+          if [ "$MACOS_EXPECTED" = "true" ] || [ "$MACOS" != "skipped" ]; then
+            RESULTS="$RESULTS $MACOS"
+          fi
           for result in $RESULTS; do
             if [ "$result" != "success" ]; then
               echo "::error::A required job did not succeed."
               exit 1
             fi
           done
+
+  # The Release workflow reads this check to know that the commit passed on macOS. It runs only where
+  # macOS is tested, and fails when a macOS job fails or is cancelled.
+  tested-on-macos:
+    name: Tested on macOS
+    if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    needs: [test-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the results of the macOS jobs
+        env:
+          MACOS: ${{ needs.test-macos.result }}
+        run: |
+          echo "macOS: $MACOS"
+          if [ "$MACOS" != "success" ]; then
+            echo "::error::The macOS jobs did not pass ($MACOS). Re-run the failed jobs of this run."
+            exit 1
+          fi
