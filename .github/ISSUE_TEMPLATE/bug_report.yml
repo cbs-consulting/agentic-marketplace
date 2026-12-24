@@ -21,6 +21,7 @@ body:
         - cds-guard
         - container-features
         - container-templates
+        - eslint-plugin-cds
         - generator-btp
         - stack-sentinel
         - virtual-key-mapper

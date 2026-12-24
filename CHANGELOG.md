@@ -6,6 +6,8 @@ the date.
 
 ## Unreleased
 
+- New eslint-plugin-cds plugin. Its skill sets up `@cbs-consulting/eslint-plugin-cds` in a CAP
+  project and lints the `.cds` files the agent changes.
 - The catalog's check only accepts repositories of cbs-consulting on GitHub, so every plugin comes
   from cbs.
 - Pull requests no longer wait for a macOS machine. CI tests macOS after the merge, on main, and a

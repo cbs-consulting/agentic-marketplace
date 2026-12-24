@@ -36,6 +36,15 @@
       "category": "development"
     },
     {
+      "name": "eslint-plugin-cds",
+      "description": "Sets up @cbs-consulting/eslint-plugin-cds in SAP CAP projects and lints .cds files as you edit them.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/cbs-consulting/eslint-plugin-cds.git"
+      },
+      "category": "development"
+    },
+    {
       "name": "generator-btp",
       "description": "Sets up SAP CAP projects with @cbs-consulting/generator-btp: asks what the project needs, runs the generator without interactive prompts, and walks through the next steps.",
       "source": {
